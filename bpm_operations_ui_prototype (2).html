@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPM Operations Workspace – UI Prototype</title>
+<style>
+:root{--navy:#172b4d;--blue:#2457c5;--blue2:#eaf1ff;--ink:#243247;--muted:#6b778c;--line:#e3e8ef;--bg:#f5f7fa;--white:#fff;--green:#16845b;--greenbg:#e8f6ef;--amber:#a96500;--amberbg:#fff4dc;--red:#bd3b36;--redbg:#fdeceb;--purple:#6941a5;--purplebg:#f1eafd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.top{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:24px;position:sticky;top:0;z-index:5}.brand{font-weight:750;color:var(--navy);font-size:17px}.brand span{color:var(--blue)}.topright{margin-left:auto;color:var(--muted);font-size:12px}
+.shell{display:flex;min-height:calc(100vh - 58px)}aside{width:218px;background:#fff;border-right:1px solid var(--line);padding:20px 12px;flex-shrink:0}.navlabel{font-size:10px;color:#98a2b3;font-weight:700;letter-spacing:1px;padding:12px 12px 7px}.nav{padding:10px 12px;border-radius:7px;color:#526078;margin:2px 0;cursor:pointer;display:flex;gap:10px;align-items:center}.nav:hover,.nav.active{background:var(--blue2);color:var(--blue);font-weight:650}.nav .ico{width:18px;text-align:center}
+main{padding:26px 30px;max-width:1600px;width:100%;margin:0 auto}.crumb{color:var(--muted);font-size:12px;margin-bottom:12px}.head{display:flex;align-items:flex-start;gap:20px;margin-bottom:20px}.head h1{margin:0 0 5px;font-size:24px;color:var(--navy)}.sub{color:var(--muted);font-size:13px}.actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #cbd4e1;background:#fff;color:#33445d;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover{filter:brightness(.97)}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow:auto}.tab{padding:11px 14px;color:var(--muted);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:var(--blue);font-weight:700;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px;min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.card h3{margin:0 0 13px;font-size:14px;color:var(--navy)}.muted{color:var(--muted)}.small{font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kpi{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px}.kpi .v{font-size:23px;font-weight:750;color:var(--navy)}.kpi .l{font-size:12px;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#eef1f5;color:#526078}.pill.green{background:var(--greenbg);color:var(--green)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.red{background:var(--redbg);color:var(--red)}.pill.blue{background:var(--blue2);color:var(--blue)}.pill.purple{background:var(--purplebg);color:var(--purple)}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.progress{height:7px;background:#edf0f4;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue);border-radius:10px}.table{width:100%;border-collapse:collapse}.table th{text-align:left;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.35px;padding:9px 8px;border-bottom:1px solid var(--line)}.table td{padding:11px 8px;border-bottom:1px solid #edf0f4;vertical-align:middle}.table tr:last-child td{border-bottom:0}.link{color:var(--blue);font-weight:650;cursor:pointer}.link:hover{text-decoration:underline}.stage{border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}.stagehead{background:#fafbfd;padding:11px 13px;display:flex;align-items:center;gap:10px;cursor:pointer}.stagebody{padding:0 13px 8px}.activity{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:center;padding:10px 2px;border-top:1px solid #f0f2f5}.dot{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:var(--greenbg);color:var(--green);font-size:11px;font-weight:800}.dot.wait{background:var(--amberbg);color:var(--amber)}.dot.block{background:var(--redbg);color:var(--red)}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:3px}.notice{padding:11px 12px;border-radius:7px;background:#f6f8fc;border-left:3px solid var(--blue);font-size:12px;margin:8px 0}.notice.warn{background:#fff9ec;border-color:#d99a25}.listitem{padding:11px 0;border-bottom:1px solid #edf0f4}.listitem:last-child{border:0}.avatar{width:28px;height:28px;border-radius:50%;background:#e9eef8;color:#34528c;display:grid;place-items:center;font-weight:700;font-size:11px;flex-shrink:0}.person{display:flex;align-items:center;gap:8px}.tag{font-size:10px;color:#59677c;background:#f1f3f6;padding:3px 6px;border-radius:4px}.hidden{display:none!important}.fieldgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field{border:1px solid var(--line);border-radius:7px;padding:10px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.field strong{font-size:13px}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.search{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff;min-width:210px}.timeline{border-left:2px solid #e5eaf1;margin-left:7px;padding-left:17px}.event{position:relative;padding:0 0 15px}.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#7c96c7;left:-22px;top:4px}.footerhint{color:var(--muted);font-size:11px;margin-top:14px}
+@media(max-width:900px){aside{width:64px;padding:15px 7px}.nav{justify-content:center;padding:11px 5px}.nav .txt,.navlabel{display:none}main{padding:18px}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.kpis{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap}.actions{margin-left:0}}
+@media(max-width:520px){.top{padding:0 14px}.topright{display:none}main{padding:14px}.kpis{gap:7px}.kpi{padding:10px}.kpi .v{font-size:19px}.table{font-size:12px}.table th,.table td{padding:8px 5px}.fieldgrid{grid-template-columns:1fr}}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(17,31,54,.48);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal{background:#fff;border-radius:12px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 18px 60px rgba(15,30,55,.25);padding:20px}
+.modal h2{margin:0 0 5px;color:var(--navy);font-size:19px}.modal .fieldrow{margin:13px 0}.modal label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:5px}
+.modal input,.modal select,.modal textarea{width:100%;border:1px solid #cbd4e1;border-radius:6px;padding:9px 10px;font:inherit;background:#fff;color:var(--ink)}
+.modal textarea{min-height:78px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;right:22px;bottom:22px;background:#183b31;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 8px 24px #142b2533;z-index:30;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">◈ <span>BPM</span> Operations</div><div class="muted small">Workspace / Operational view</div><div class="topright">Singapore Operations　 |　 ● Syed A.</div></div>
+<div class="shell">
+<aside>
+ <div class="navlabel">WORKSPACE</div>
+ <div class="nav"><span class="ico">▦</span><span class="txt">Dashboard</span></div>
+ <div class="nav active" data-page="bp"><span class="ico">▤</span><span class="txt">Business Processes</span></div>
+ <div class="nav" data-page="instruction"><span class="ico">▣</span><span class="txt">Instructions</span></div>
+ <div class="nav" data-page="work"><span class="ico">☑</span><span class="txt">Work Queue</span></div>
+ <div class="nav"><span class="ico">◉</span><span class="txt">Investments</span></div>
+ <div class="navlabel">OPERATIONS</div>
+ <div class="nav"><span class="ico">?</span><span class="txt">Clarifications</span></div>
+ <div class="nav"><span class="ico">⚠</span><span class="txt">Exceptions</span></div>
+ <div class="nav"><span class="ico">↻</span><span class="txt">Amendments</span></div>
+ <div class="nav"><span class="ico">▧</span><span class="txt">Documents</span></div>
+ <div class="nav"><span class="ico">◷</span><span class="txt">Audit & History</span></div>
+</aside>
+<main>
+<section id="page-bp">
+ <div class="crumb">Business Processes / <b>BP-2026-00418</b></div>
+ <div class="head"><div><h1>Deal Closing – ABC Global Bond Fund</h1><div class="sub">BP-2026-00418　•　Investment: INV-008721　•　Created 08 Dec 2026 by Middle Office</div><div style="margin-top:8px"><span class="pill blue">In Progress</span> <span class="pill amber">Awaiting external response</span> <span class="pill">Priority: High</span></div></div><div class="actions"><button class="btn">⋯ More</button><button class="btn">Add comment</button><button class="btn primary" data-action="amendment">＋ Receive amendment</button></div></div>
+ <div class="kpis"><div class="kpi"><div class="v">68%</div><div class="l">Overall progress</div><div class="progress" style="margin-top:9px"><span style="width:68%"></span></div></div><div class="kpi"><div class="v">2 / 3</div><div class="l">Instructions completed</div></div><div class="kpi"><div class="v">3</div><div class="l">Open work items</div></div><div class="kpi"><div class="v" style="color:var(--amber)">2</div><div class="l">Open clarifications</div></div></div>
+ <div class="tabs" id="bp-tabs"><div class="tab active" data-tab-group="bp" data-tab-name="overview">Overview</div><div class="tab" data-tab-group="bp" data-tab-name="instructions">Instructions (3)</div><div class="tab" data-tab-group="bp" data-tab-name="investments">Investments</div><div class="tab" data-tab-group="bp" data-tab-name="collab">Collaboration (5)</div><div class="tab" data-tab-group="bp" data-tab-name="amendments">Amendments (1)</div><div class="tab" data-tab-group="bp" data-tab-name="documents">Documents</div><div class="tab" data-tab-group="bp" data-tab-name="audit">Audit</div></div>
+ <div id="bp-overview" class="tabbody">
+  <div class="grid">
+   <div class="card span8"><div class="row between"><h3>Execution overview</h3><span class="small muted">Last updated 15 Dec 2026, 08:18</span></div>
+    <div class="row between small"><b>Business process progress</b><b>68%</b></div><div class="progress" style="margin:8px 0 16px"><span style="width:68%"></span></div>
+    <div class="stage"><div class="stagehead"><b>✓</b><b>1. Initiation & information collection</b><span class="pill green">Completed</span><span class="muted small" style="margin-left:auto">2 activities</span></div><div class="stagebody"><div class="activity"><span class="dot">✓</span><div><b>Validate investment details</b><div class="meta"><span>System validation</span><span>Completed 08 Dec</span></div></div><span class="pill green">Completed</span></div><div class="activity"><span class="dot">✓</span><div><b>Confirm closing instructions</b><div class="meta"><span>Operations</span><span>Completed 09 Dec</span></div></div><span class="pill green">Completed</span></div></div></div>
+    <div class="stage"><div class="stagehead"><b>◷</b><b>2. Instrument setup</b><span class="pill amber">In progress</span><span class="muted small" style="margin-left:auto">3 activities</span></div><div class="stagebody"><div class="activity"><span class="dot">✓</span><div><b>Capture instrument details</b><div class="meta"><span>Instruction: INS-1048</span><span>Completed</span></div></div><span class="pill green">Completed</span></div><div class="activity"><span class="dot wait">!</span><div><b>Validate instrument data</b><div class="meta"><span>Waiting for maturity date confirmation</span><span>Clarification CL-3021</span></div></div><span class="pill amber">Awaiting info</span></div><div class="activity"><span class="dot wait">◷</span><div><b>Submit instrument to provider</b><div class="meta"><span>Dependency: validation completion</span></div></div><span class="pill">Blocked</span></div></div></div>
+    <div class="stage"><div class="stagehead"><b>○</b><b>3. Bank account setup</b><span class="pill">Not started</span><span class="muted small" style="margin-left:auto">2 activities</span></div><div class="stagebody"><div class="activity"><span class="dot">○</span><div><b>Capture bank account details</b><div class="meta"><span>Instruction: INS-1051</span></div></div><span class="pill">Not started</span></div><div class="activity"><span class="dot">○</span><div><b>Submit account opening request</b><div class="meta"><span>Starts after details validation</span></div></div><span class="pill">Blocked</span></div></div></div>
+   </div>
+   <div class="card span4"><h3>Key information</h3><div class="fieldgrid" style="grid-template-columns:1fr"><div class="field"><label>Investment reference</label><strong>INV-008721</strong></div><div class="field"><label>Fund / entity</label><strong>ABC Global Bond Fund</strong></div><div class="field"><label>Business owner</label><strong>Middle Office – APAC</strong></div><div class="field"><label>Target completion</label><strong>18 Dec 2026</strong></div><div class="field"><label>Process coordinator</label><strong>Mei Lin Tan</strong></div><div class="field"><label>Source request</label><strong>UP-REQ-771204</strong></div></div><div class="notice warn">Two open clarifications are affecting the instrument validation activity. Other independent activities may continue.</div></div>
+   <div class="card span7"><h3>Open items requiring attention</h3><table class="table"><thead><tr><th>Item</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody><tr><td><span class="link" data-page="work">WI-88021 – Review maturity date</span><div class="small muted">Activity: Validate instrument data</div></td><td>J. Lim</td><td>Today</td><td><span class="pill amber">In progress</span></td></tr><tr><td><span class="link">CL-3021 – Confirm maturity date</span><div class="small muted">Field: Maturity Date</div></td><td>Provider</td><td>16 Dec</td><td><span class="pill amber">Awaiting response</span></td></tr><tr><td><span class="link">EX-9018 – Provider timeout</span><div class="small muted">Instrument submission</div></td><td>Integration Ops</td><td>—</td><td><span class="pill green">Recovered</span></td></tr></tbody></table></div>
+   <div class="card span5"><h3>Recent activity</h3><div class="timeline"><div class="event"><b>Clarification raised</b><div class="small muted">CL-3021 · Maturity Date · 14 Dec, 15:42</div></div><div class="event"><b>Instrument details captured</b><div class="small muted">INS-1048 · 12 Dec, 11:06</div></div><div class="event"><b>Provider timeout recovered</b><div class="small muted">EX-9018 · 11 Dec, 16:20</div></div></div></div>
+  </div>
+ </div>
+ <div id="bp-instructions" class="tabbody hidden"><div class="card"><div class="row between"><h3>Instructions linked to this business process</h3><button class="btn primary" data-action="instruction">＋ Create instruction</button></div><table class="table"><thead><tr><th>Instruction</th><th>Type</th><th>Investment</th><th>Progress</th><th>Status</th><th>Owner</th></tr></thead><tbody><tr><td><span class="link" data-page="instruction">INS-1048 – Instrument Creation</span><div class="small muted">Created 08 Dec 2026</div></td><td>Instrument setup</td><td>INV-008721</td><td>2 / 3 activities</td><td><span class="pill amber">In progress</span></td><td>J. Lim</td></tr><tr><td><span class="link">INS-1051 – Bank Account Creation</span><div class="small muted">Created 08 Dec 2026</div></td><td>Account setup</td><td>INV-008721</td><td>0 / 2 activities</td><td><span class="pill">Not started</span></td><td>Unassigned</td></tr><tr><td><span class="link">INS-1054 – Tax Documentation</span></td><td>Documentation</td><td>INV-008721</td><td>4 / 4 activities</td><td><span class="pill green">Completed</span></td><td>A. Kumar</td></tr></tbody></table><div class="footerhint">Instructions retain their own identity and history. Linking an independently created instruction does not create a duplicate.</div></div></div>
+ <div id="bp-investments" class="tabbody hidden"><div class="card"><h3>Associated investments</h3><table class="table"><thead><tr><th>Investment</th><th>Name</th><th>Relationship</th><th>Instruction coverage</th></tr></thead><tbody><tr><td class="link">INV-008721</td><td>ABC Global Bond Fund</td><td>Primary</td><td>3 instructions</td></tr><tr><td class="link">INV-008722</td><td>ABC Global Bond Feeder</td><td>Related</td><td>1 instruction</td></tr></tbody></table><div class="notice">This business process can be associated with multiple investments. Shared activities and investment-specific outcomes are tracked separately.</div></div></div>
+ <div id="bp-collab" class="tabbody hidden"><div class="grid"><div class="card span8"><h3>Clarifications & comments</h3><div class="toolbar"><input class="search" placeholder="Search collaboration"><button class="btn">All scopes ▾</button><button class="btn">Open only ▾</button><button class="btn primary" data-action="clarification">＋ Raise clarification</button></div><table class="table"><thead><tr><th>Reference / question</th><th>Scope</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr><td><b>CL-3021</b><div>Confirm correct maturity date</div></td><td>Field · Maturity Date</td><td>External provider</td><td><span class="pill amber">Awaiting response</span></td></tr><tr><td><b>CL-3017</b><div>Confirm expected closing date</div></td><td>Business Process</td><td>Upstream team</td><td><span class="pill green">Resolved</span></td></tr><tr><td><b>CM-2012</b><div>Provider submission can proceed after validation</div></td><td>Activity</td><td>Mei Lin Tan</td><td><span class="pill blue">Open comment</span></td></tr></tbody></table></div><div class="card span4"><h3>Scope visibility</h3><p class="small muted">Showing collaboration directly raised against this process and items related from its instructions and activities.</p><div class="listitem"><b>Directly associated</b><div class="small muted">1 clarification · 1 comment</div></div><div class="listitem"><b>Related from instructions</b><div class="small muted">1 clarification · 2 comments</div></div><div class="notice">Original scope is preserved. An activity-level clarification remains activity-level when viewed here.</div></div></div></div>
+ <div id="bp-amendments" class="tabbody hidden"><div class="card"><div class="row between"><h3>Amendment register</h3><button class="btn primary" data-action="amendment">＋ Receive amendment</button></div><table class="table"><thead><tr><th>Amendment</th><th>Received at</th><th>Requested change</th><th>Impact</th><th>Status</th></tr></thead><tbody><tr><td class="link">AMD-1042</td><td>Business Process</td><td>Update instrument maturity date</td><td>1 instruction · 2 activities</td><td><span class="pill amber">Impact assessment</span></td></tr></tbody></table><div class="notice">Receipt context, changed fields, affected instructions and impacted activities are tracked separately. Completed activities are not automatically restarted.</div></div></div>
+ <div id="bp-documents" class="tabbody hidden"><div class="card"><div class="row between"><h3>Documents</h3><button class="btn primary">＋ Upload document</button></div><table class="table"><thead><tr><th>Document</th><th>Type</th><th>Linked to</th><th>Version</th><th>Status</th></tr></thead><tbody><tr><td class="link">Investment Confirmation.pdf</td><td>Investment confirmation</td><td>Investment</td><td>v1</td><td><span class="pill green">Validated</span></td></tr><tr><td class="link">Instrument Terms.pdf</td><td>Instrument terms</td><td>INS-1048</td><td>v2</td><td><span class="pill green">Current</span></td></tr><tr><td class="link">Provider Form.pdf</td><td>Provider form</td><td>Activity: Submit to provider</td><td>v1</td><td><span class="pill amber">Pending review</span></td></tr></tbody></table></div></div>
+ <div id="bp-audit" class="tabbody hidden"><div class="card"><h3>Audit history</h3><div class="timeline"><div class="event"><b>AMD-1042 received</b><div class="small muted">15 Dec 2026, 08:18 · Internal Operations · Process scope</div></div><div class="event"><b>CL-3021 raised</b><div class="small muted">14 Dec 2026, 15:42 · Instrument Creation · Maturity Date</div></div><div class="event"><b>Instruction INS-1048 linked</b><div class="small muted">08 Dec 2026, 09:22 · System</div></div><div class="event"><b>Business process initiated</b><div class="small muted">08 Dec 2026, 09:10 · Upstream request UP-REQ-771204</div></div></div></div></div>
+</section>
+
+<section id="page-instruction" class="hidden">
+ <div class="crumb">Instructions / <b>INS-1048</b></div>
+ <div class="head"><div><h1>Instrument Creation</h1><div class="sub">INS-1048　•　Instruction type: Instrument Setup　•　Created 08 Dec 2026</div><div style="margin-top:8px"><span class="pill amber">In Progress</span> <span class="pill blue">Linked to BP-2026-00418</span> <span class="pill">Owner: J. Lim</span></div></div><div class="actions"><button class="btn">⋯ More</button><button class="btn">Add comment</button><button class="btn primary" data-action="clarification">＋ Raise clarification</button></div></div>
+ <div class="kpis"><div class="kpi"><div class="v">2 / 3</div><div class="l">Activities completed</div><div class="progress" style="margin-top:9px"><span style="width:66%"></span></div></div><div class="kpi"><div class="v">2</div><div class="l">Open work items</div></div><div class="kpi"><div class="v">1</div><div class="l">Open clarification</div></div><div class="kpi"><div class="v">1</div><div class="l">Related amendment</div></div></div>
+ <div class="tabs" id="ins-tabs"><div class="tab active" data-tab-group="ins" data-tab-name="overview">Overview</div><div class="tab" data-tab-group="ins" data-tab-name="workflow">Workflow</div><div class="tab" data-tab-group="ins" data-tab-name="fields">Fields & data</div><div class="tab" data-tab-group="ins" data-tab-name="workitems">Work Items (2)</div><div class="tab" data-tab-group="ins" data-tab-name="collab">Collaboration</div><div class="tab" data-tab-group="ins" data-tab-name="documents">Documents</div><div class="tab" data-tab-group="ins" data-tab-name="history">History</div></div>
+ <div id="ins-overview" class="tabbody"><div class="grid">
+  <div class="card span8"><h3>Instruction summary</h3><div class="fieldgrid"><div class="field"><label>Investment</label><strong>INV-008721 · ABC Global Bond Fund</strong></div><div class="field"><label>Parent business process</label><strong class="link" data-page="bp">BP-2026-00418 · Deal Closing</strong></div><div class="field"><label>Instruction source</label><strong>Upstream request</strong></div><div class="field"><label>Business owner</label><strong>Middle Office – APAC</strong></div><div class="field"><label>Received date</label><strong>08 Dec 2026, 09:10</strong></div><div class="field"><label>Target completion</label><strong>18 Dec 2026</strong></div></div><div class="notice">This instruction has its own lifecycle and workflow. It can be managed from this page or from the linked Business Process. Both views reference the same instruction instance.</div></div>
+  <div class="card span4"><h3>Execution status</h3><div class="row between"><span>Overall completion</span><b>66%</b></div><div class="progress" style="margin:9px 0 14px"><span style="width:66%"></span></div><div class="listitem row between"><span>Completed</span><b>2</b></div><div class="listitem row between"><span>Awaiting information</span><b style="color:var(--amber)">1</b></div><div class="listitem row between"><span>Blocked</span><b>1</b></div><div class="listitem row between"><span>Exceptions</span><b>0 open</b></div></div>
+  <div class="card span7"><h3>Workflow by stage</h3><div class="stage"><div class="stagehead"><b>1. Information collection</b><span class="pill green">Completed</span></div><div class="stagebody"><div class="activity"><span class="dot">✓</span><div><b>Capture instrument details</b><div class="meta"><span>Activity ACT-7101</span><span>Completed by J. Lim</span></div></div><span class="pill green">Completed</span></div></div></div><div class="stage"><div class="stagehead"><b>2. Internal validation</b><span class="pill amber">In progress</span></div><div class="stagebody"><div class="activity"><span class="dot wait">!</span><div><b>Validate instrument data</b><div class="meta"><span>ACT-7102 · Waiting on Maturity Date confirmation</span><span>Completion: mandatory checks + review</span></div></div><span class="pill amber">Awaiting info</span></div></div></div><div class="stage"><div class="stagehead"><b>3. External provider processing</b><span class="pill">Not started</span></div><div class="stagebody"><div class="activity"><span class="dot">○</span><div><b>Submit instrument to provider</b><div class="meta"><span>ACT-7103 · Dependency: ACT-7102 completed</span></div></div><span class="pill">Blocked</span></div></div></div></div>
+  <div class="card span5"><h3>Open clarification</h3><div class="row between"><b>CL-3021 · Confirm maturity date</b><span class="pill amber">Awaiting response</span></div><p class="small muted">Scope: Field · Maturity Date</p><p>Provider response is required to confirm the correct maturity date before validation can complete.</p><div class="field"><label>Impacted activity</label><strong>ACT-7102 – Validate instrument data</strong></div><div style="margin-top:12px"><button class="btn">View clarification</button></div></div>
+ </div></div>
+ <div id="ins-workflow" class="tabbody hidden"><div class="card"><div class="row between"><h3>Workflow configuration & runtime</h3><span class="small muted">Definition version 2.3</span></div><div class="notice">Stage order is for operational presentation. Actual execution is controlled by activity applicability, dependency and completion rules.</div><div class="stage"><div class="stagehead"><b>Stage 1 · Information collection</b><span class="pill green">Completed</span></div><div class="stagebody"><div class="activity"><span class="dot">✓</span><div><b>Capture instrument details</b><div class="meta"><span>Manual activity</span><span>Work item: WI-88012 · Completed</span><span>Required fields: 8</span></div></div><span class="pill green">Completed</span></div></div></div><div class="stage"><div class="stagehead"><b>Stage 2 · Internal validation</b><span class="pill amber">In progress</span></div><div class="stagebody"><div class="activity"><span class="dot wait">!</span><div><b>Validate instrument data</b><div class="meta"><span>Hybrid activity</span><span>Completion rule: all mandatory checks pass</span><span>Blocked by clarification CL-3021</span></div></div><span class="pill amber">Awaiting info</span></div></div></div><div class="stage"><div class="stagehead"><b>Stage 3 · External provider processing</b><span class="pill">Not started</span></div><div class="stagebody"><div class="activity"><span class="dot">○</span><div><b>Submit instrument to provider</b><div class="meta"><span>External integration</span><span>Dependency: validation must complete</span><span>Wait for acknowledgement and final response</span></div></div><span class="pill">Blocked</span></div></div></div><h3 style="margin-top:18px">Dependency logic</h3><div class="notice">Capture details → Validate data → Submit to provider → Process provider response. If a provider response is rejected for a business reason, route to exception handling; do not treat it as a technical retry.</div></div></div>
+ <div id="ins-fields" class="tabbody hidden"><div class="card"><div class="row between"><h3>Instrument data fields</h3><button class="btn">View field catalogue</button></div><table class="table"><thead><tr><th>Field</th><th>Value</th><th>Source</th><th>Validation</th><th>Status</th></tr></thead><tbody><tr><td><b>Instrument Name</b></td><td>ABC Global Bond 2030</td><td>Upstream</td><td>Format valid</td><td><span class="pill green">Valid</span></td></tr><tr><td><b>Currency</b></td><td>USD</td><td>Upstream</td><td>ISO currency</td><td><span class="pill green">Valid</span></td></tr><tr><td><b>Maturity Date</b></td><td>30 Jun 2030</td><td>Upstream</td><td>Provider confirmation required</td><td><span class="pill amber">Clarification open</span></td></tr><tr><td><b>Interest Rate</b></td><td>5.25%</td><td>Upstream</td><td>Range check passed</td><td><span class="pill green">Valid</span></td></tr><tr><td><b>ISIN</b></td><td>Pending</td><td>Provider</td><td>Produced on provider response</td><td><span class="pill">Not available</span></td></tr></tbody></table><div class="footerhint">Fields are centrally defined in the Field Catalogue. Activities declare which fields they capture, read, validate, update or produce.</div></div></div>
+ <div id="ins-workitems" class="tabbody hidden"><div class="card"><div class="row between"><h3>Work items generated by activities</h3><button class="btn">＋ Create work item</button></div><table class="table"><thead><tr><th>Work item</th><th>Activity</th><th>Assignee</th><th>Priority</th><th>Due</th><th>Status</th></tr></thead><tbody><tr><td><span class="link" data-page="work">WI-88021 – Review maturity date</span></td><td>Validate instrument data</td><td>J. Lim</td><td><span class="pill red">High</span></td><td>15 Dec</td><td><span class="pill amber">In progress</span></td></tr><tr><td class="link">WI-88022 – Complete validation checklist</td><td>Validate instrument data</td><td>Unassigned</td><td>Normal</td><td>16 Dec</td><td><span class="pill">Open</span></td></tr><tr><td class="link">WI-88012 – Capture instrument details</td><td>Capture instrument details</td><td>J. Lim</td><td>Normal</td><td>12 Dec</td><td><span class="pill green">Completed</span></td></tr></tbody></table><div class="notice">An activity may create zero, one or multiple work items. The activity completes only when its configured completion conditions are satisfied.</div></div></div>
+ <div id="ins-collab" class="tabbody hidden"><div class="grid"><div class="card span8"><h3>Collaboration</h3><div class="listitem"><b>CL-3021 · Confirm maturity date</b><span class="pill amber">Awaiting response</span><p class="small muted">Field scope · Maturity Date · Raised by J. Lim · Due 16 Dec</p><p>Could you confirm whether 30 June 2030 is the correct maturity date?</p></div><div class="listitem"><b>CM-2012 · Internal comment</b><p class="small muted">Activity scope · Mei Lin Tan · 14 Dec</p><p>Hold provider submission until the date has been confirmed and validation is complete.</p></div><button class="btn">＋ Add comment</button> <button class="btn primary" data-action="clarification">＋ Raise clarification</button></div><div class="card span4"><h3>Related records</h3><div class="listitem">Business Process <b class="link" data-page="bp">BP-2026-00418</b></div><div class="listitem">Amendment <b class="link">AMD-1042</b></div><div class="listitem">Exception <b>EX-9018</b> <span class="pill green">Recovered</span></div></div></div></div>
+ <div id="ins-documents" class="tabbody hidden"><div class="card"><h3>Instruction documents</h3><table class="table"><thead><tr><th>Document</th><th>Type</th><th>Activity</th><th>Version</th><th>Status</th></tr></thead><tbody><tr><td class="link">Instrument Terms.pdf</td><td>Instrument terms</td><td>Capture instrument details</td><td>v2</td><td><span class="pill green">Current</span></td></tr><tr><td class="link">Provider Form.pdf</td><td>Provider submission form</td><td>Submit to provider</td><td>v1</td><td><span class="pill amber">Pending review</span></td></tr></tbody></table><button class="btn" style="margin-top:10px">＋ Upload document</button></div></div>
+ <div id="ins-history" class="tabbody hidden"><div class="card"><h3>Instruction audit trail</h3><div class="timeline"><div class="event"><b>Clarification CL-3021 raised</b><div class="small muted">14 Dec · Field Maturity Date</div></div><div class="event"><b>Validation activity started</b><div class="small muted">13 Dec · Workflow engine</div></div><div class="event"><b>Instrument details captured</b><div class="small muted">12 Dec · J. Lim</div></div><div class="event"><b>Instruction linked to Deal Closing</b><div class="small muted">08 Dec · System</div></div></div></div></div>
+</section>
+
+<section id="page-work" class="hidden">
+ <div class="crumb">Work Queue / <b>WI-88021</b></div>
+ <div class="head"><div><h1>Review maturity date</h1><div class="sub">WI-88021　•　Activity: Validate instrument data　•　Instruction: INS-1048</div><div style="margin-top:8px"><span class="pill amber">In Progress</span> <span class="pill red">High priority</span> <span class="pill">Due today · 17:00 SGT</span></div></div><div class="actions"><button class="btn">Reassign</button><button class="btn">Escalate</button><button class="btn primary" onclick="alert('Sample prototype: completion action recorded.')">Complete work item</button></div></div>
+ <div class="tabs" id="work-tabs"><div class="tab active" data-tab-group="work" data-tab-name="details">Details</div><div class="tab" data-tab-group="work" data-tab-name="fields">Fields & documents</div><div class="tab" data-tab-group="work" data-tab-name="collab">Comments & clarifications</div><div class="tab" data-tab-group="work" data-tab-name="history">History</div></div>
+ <div id="work-details" class="tabbody"><div class="grid">
+  <div class="card span8"><h3>Work item instructions</h3><p>Review the maturity date received from the upstream source. Confirm the date against the latest instrument terms and record the outcome. If the information is inconsistent, respond to the linked clarification rather than changing the field without evidence.</p><div class="notice warn">This work item is part of the activity “Validate instrument data”. Completing this work item alone will not complete the activity. The activity also requires the mandatory validation checklist to pass.</div><h3 style="margin-top:20px">Completion checklist</h3><div class="listitem"><label><input type="checkbox"> Compare maturity date against instrument terms</label></div><div class="listitem"><label><input type="checkbox"> Confirm response to clarification CL-3021</label></div><div class="listitem"><label><input type="checkbox"> Record validation outcome and evidence</label></div><div style="margin-top:14px"><label class="small muted">Outcome / completion notes</label><textarea style="width:100%;height:76px;border:1px solid var(--line);border-radius:6px;padding:9px;margin-top:5px" placeholder="Enter review outcome..."></textarea></div></div>
+  <div class="card span4"><h3>Assignment & SLA</h3><div class="person"><div class="avatar">JL</div><div><b>J. Lim</b><div class="small muted">Middle Office – APAC</div></div></div><div class="listitem row between"><span class="muted">Assigned by</span><b>Workflow rule</b></div><div class="listitem row between"><span class="muted">Created</span><b>14 Dec, 10:20</b></div><div class="listitem row between"><span class="muted">Due</span><b>15 Dec, 17:00</b></div><div class="listitem row between"><span class="muted">SLA remaining</span><b style="color:var(--red)">8h 30m</b></div><div class="listitem row between"><span class="muted">Queue</span><b>Instrument Validation</b></div><div class="listitem row between"><span class="muted">Priority</span><b><span class="pill red">High</span></b></div></div>
+  <div class="card span6"><h3>Business context</h3><div class="fieldgrid"><div class="field"><label>Business Process</label><strong class="link" data-page="bp">BP-2026-00418</strong></div><div class="field"><label>Instruction</label><strong class="link" data-page="instruction">INS-1048</strong></div><div class="field"><label>Investment</label><strong>INV-008721</strong></div><div class="field"><label>Activity</label><strong>ACT-7102 · Validate instrument data</strong></div></div></div>
+  <div class="card span6"><h3>Dependencies & related items</h3><div class="listitem row between"><span>Capture instrument details</span><span class="pill green">Completed</span></div><div class="listitem row between"><span>Clarification CL-3021</span><span class="pill amber">Awaiting response</span></div><div class="listitem row between"><span>Validation checklist WI-88022</span><span class="pill">Open</span></div><div class="listitem row between"><span>Submit to provider activity</span><span class="pill">Blocked by activity</span></div></div>
+ </div></div>
+ <div id="work-fields" class="tabbody hidden"><div class="grid"><div class="card span7"><h3>Relevant fields</h3><table class="table"><thead><tr><th>Field</th><th>Current value</th><th>Required action</th></tr></thead><tbody><tr><td>Maturity Date</td><td>30 Jun 2030</td><td><span class="pill amber">Confirm</span></td></tr><tr><td>Currency</td><td>USD</td><td><span class="pill green">No action</span></td></tr><tr><td>Instrument Name</td><td>ABC Global Bond 2030</td><td><span class="pill green">No action</span></td></tr></tbody></table></div><div class="card span5"><h3>Required evidence</h3><div class="listitem"><b>Instrument Terms.pdf</b><div class="small muted">v2 · Current · <span class="link">Open document</span></div></div><div class="listitem"><b>Provider confirmation</b><div class="small muted">Expected through CL-3021</div><span class="pill amber">Pending</span></div></div></div></div>
+ <div id="work-collab" class="tabbody hidden"><div class="grid"><div class="card span8"><h3>Clarification & discussion</h3><div class="notice">Formal clarification CL-3021 is linked to the Maturity Date field. This work item is the operational action to review the response and evidence.</div><div class="listitem"><b>CL-3021 – Confirm maturity date</b><span class="pill amber">Awaiting response</span><p class="small muted">Recipient: External provider · Due 16 Dec</p></div><div class="listitem"><div class="person"><div class="avatar">ML</div><b>Mei Lin Tan</b><span class="small muted">14 Dec, 16:05</span></div><p>Please check the revised terms once the provider responds.</p></div><textarea style="width:100%;height:65px;border:1px solid var(--line);border-radius:6px;padding:9px" placeholder="Add an internal comment or mention a colleague..."></textarea><button class="btn primary" style="margin-top:8px">Post comment</button></div><div class="card span4"><h3>Visibility</h3><p class="small muted">This panel shows items related to the work item and its parent activity. Clarification ownership and SLA remain on the clarification record.</p><div class="listitem">Activity comments <b>2</b></div><div class="listitem">Clarifications <b>1</b></div><div class="listitem">Exceptions <b>0 open</b></div></div></div></div>
+ <div id="work-history" class="tabbody hidden"><div class="card"><h3>Work item history</h3><div class="timeline"><div class="event"><b>Work item assigned to J. Lim</b><div class="small muted">14 Dec, 10:20 · Workflow rule</div></div><div class="event"><b>Work item created</b><div class="small muted">14 Dec, 10:20 · Activity ACT-7102</div></div><div class="event"><b>Activity entered validation stage</b><div class="small muted">13 Dec, 09:00 · Workflow engine</div></div></div></div></div>
+</section>
+
+<div id="action-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+ <div class="modal">
+  <div class="row between"><div><h2 id="modal-title">Create record</h2><div id="modal-subtitle" class="small muted">Enter the details below.</div></div><button type="button" class="btn" data-close-modal>✕</button></div>
+  <form id="action-form">
+   <div id="modal-fields"></div>
+   <div class="modal-actions"><button type="button" class="btn" data-close-modal>Cancel</button><button type="submit" class="btn primary" id="modal-submit">Create</button></div>
+  </form>
+ </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div class="footerhint">Illustrative prototype only · Sample records and actions · No backend integration. Use the left navigation to switch pages and the tabs to explore each view.</div>
+</main></div>
+
+
+<script>
+(function () {
+  const pageIds = ['bp', 'instruction', 'work'];
+  const modal = document.getElementById('action-modal');
+  const form = document.getElementById('action-form');
+  const fields = document.getElementById('modal-fields');
+  let currentAction = null;
+
+  function showPage(name) {
+    if (!pageIds.includes(name)) return;
+    pageIds.forEach(function (page) {
+      const section = document.getElementById('page-' + page);
+      if (section) section.classList.toggle('hidden', page !== name);
+    });
+    document.querySelectorAll('aside .nav[data-page]').forEach(function (item) {
+      item.classList.toggle('active', item.getAttribute('data-page') === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function showTab(group, name, clicked) {
+    const config = {
+      bp: { section: 'page-bp', idPrefix: 'bp-' },
+      ins: { section: 'page-instruction', idPrefix: 'ins-' },
+      work: { section: 'page-work', idPrefix: 'work-' }
+    };
+    const current = config[group];
+    if (!current) return;
+    const section = document.getElementById(current.section);
+    const target = document.getElementById(current.idPrefix + name);
+    if (!section || !target) return;
+    section.querySelectorAll('.tabbody').forEach(p => p.classList.add('hidden'));
+    target.classList.remove('hidden');
+    section.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('active', t === clicked));
+  }
+
+  const definitions = {
+    instruction: {
+      title: 'Create instruction',
+      subtitle: 'Create a new operational instruction. It can be linked to this business process or remain standalone.',
+      submit: 'Create instruction',
+      inputs: [
+        ['Instruction name','name','text','e.g. Instrument Creation'],
+        ['Instruction type','type','select',['Instrument setup','Bank account setup','Documentation','NAV processing','Other']],
+        ['Investment reference','investment','text','e.g. INV-008721'],
+        ['Link to business process','parent','select',['BP-2026-00418 – Deal Closing','Standalone – no parent']],
+        ['Business owner / team','owner','text','e.g. Middle Office – APAC'],
+        ['Notes','notes','textarea','Optional context']
+      ]
+    },
+    amendment: {
+      title: 'Receive amendment',
+      subtitle: 'Register where the amendment was received. The changed fields and impacted activities are assessed separately.',
+      submit: 'Register amendment',
+      inputs: [
+        ['Received at','scope','select',['Investment','Business Process','Instruction']],
+        ['Investment / process / instruction reference','reference','text','Enter reference'],
+        ['Amendment summary','summary','text','e.g. Update instrument maturity date'],
+        ['Source','source','select',['Upstream system','External provider','Internal operations user']],
+        ['Effective date','date','date',''],
+        ['Details / requested changes','details','textarea','Describe the requested change']
+      ]
+    },
+    clarification: {
+      title: 'Raise clarification',
+      subtitle: 'Choose the primary scope. You can also identify the affected field, activity or document.',
+      submit: 'Raise clarification',
+      inputs: [
+        ['Clarification scope','scope','select',['Investment','Business Process','Instruction','Activity','Field','Document']],
+        ['Related reference','reference','text','e.g. INV-008721 / INS-1048 / ACT-7102'],
+        ['Field / document (if applicable)','target','text','e.g. Maturity Date'],
+        ['Question / information required','question','textarea','Enter the question clearly'],
+        ['Recipient','recipient','text','e.g. External provider / Upstream team'],
+        ['Response due date','due','date','']
+      ]
+    }
+  };
+
+  function openModal(action) {
+    const def = definitions[action];
+    if (!def) return;
+    currentAction = action;
+    document.getElementById('modal-title').textContent = def.title;
+    document.getElementById('modal-subtitle').textContent = def.subtitle;
+    document.getElementById('modal-submit').textContent = def.submit;
+    fields.innerHTML = '';
+    def.inputs.forEach(function (item) {
+      const [label,name,type,extra] = item;
+      const wrap = document.createElement('div');
+      wrap.className = 'fieldrow';
+      const lab = document.createElement('label');
+      lab.textContent = label;
+      lab.htmlFor = 'modal-' + name;
+      wrap.appendChild(lab);
+      let input;
+      if (type === 'select') {
+        input = document.createElement('select');
+        (extra || []).forEach(function (value) {
+          const option = document.createElement('option');
+          option.textContent = value;
+          option.value = value;
+          input.appendChild(option);
+        });
+      } else if (type === 'textarea') {
+        input = document.createElement('textarea');
+        input.placeholder = extra || '';
+      } else {
+        input = document.createElement('input');
+        input.type = type;
+        input.placeholder = extra || '';
+      }
+      input.id = 'modal-' + name;
+      input.name = name;
+      if (['name','summary','question','reference'].includes(name)) input.required = true;
+      wrap.appendChild(input);
+      fields.appendChild(wrap);
+    });
+    modal.classList.remove('hidden');
+    const first = fields.querySelector('input,select,textarea');
+    if (first) first.focus();
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    form.reset();
+    currentAction = null;
+  }
+
+  function toast(message) {
+    const el = document.getElementById('toast');
+    el.textContent = message;
+    el.classList.remove('hidden');
+    window.setTimeout(() => el.classList.add('hidden'), 3200);
+  }
+
+  function addRow(tableSelector, cells) {
+    const table = document.querySelector(tableSelector);
+    if (!table) return;
+    const body = table.querySelector('tbody');
+    if (!body) return;
+    const tr = document.createElement('tr');
+    cells.forEach(function (cell) {
+      const td = document.createElement('td');
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    body.prepend(tr);
+  }
+
+  document.addEventListener('click', function (event) {
+    const tabButton = event.target.closest('[data-tab-group][data-tab-name]');
+    if (tabButton) {
+      showTab(tabButton.getAttribute('data-tab-group'), tabButton.getAttribute('data-tab-name'), tabButton);
+      return;
+    }
+    const pageButton = event.target.closest('[data-page]');
+    if (pageButton) {
+      showPage(pageButton.getAttribute('data-page'));
+      return;
+    }
+    const actionButton = event.target.closest('[data-action]');
+    if (actionButton) {
+      openModal(actionButton.getAttribute('data-action'));
+      return;
+    }
+    if (event.target.closest('[data-close-modal]') || event.target === modal) closeModal();
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!currentAction) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (currentAction === 'instruction') {
+      const id = 'INS-' + (1060 + document.querySelectorAll('#bp-instructions tbody tr').length);
+      addRow('#bp-instructions table', [id + ' – ' + data.name, data.type, data.investment || 'Not specified', '0 activities', 'Not started', data.owner || 'Unassigned']);
+      toast('Instruction ' + id + ' created in this prototype.');
+    } else if (currentAction === 'amendment') {
+      const id = 'AMD-' + (1050 + document.querySelectorAll('#bp-amendments tbody tr').length);
+      addRow('#bp-amendments table', [id, data.scope + ' · ' + data.reference, data.summary, 'Pending impact assessment', 'New']);
+      toast('Amendment ' + id + ' registered in this prototype.');
+    } else if (currentAction === 'clarification') {
+      const id = 'CL-' + (3030 + document.querySelectorAll('#bp-collab tbody tr').length);
+      addRow('#bp-collab table', [id + ' – ' + data.question, data.scope + (data.target ? ' · ' + data.target : ''), data.recipient || 'Unassigned', 'Open']);
+      toast('Clarification ' + id + ' raised in this prototype.');
+    }
+    closeModal();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+  });
+
+  showPage('bp');
+})();
+</script>
+
+
+</body></html>
